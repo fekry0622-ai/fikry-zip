@@ -9,9 +9,15 @@
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#eef4ff;--muted:#9aabc4;--accent:#6ee7b7;--blue:#7c9cff;--danger:#ff8b8b}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 85% 0%,#1b3150 0,transparent 40%),var(--bg);color:var(--text);min-height:100vh}
 .wrap{width:min(920px,calc(100% - 32px));margin:auto;padding:34px 0 50px}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:34px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:34px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#5c8cff);display:grid;place-items:center;color:#071321;font-size:23px}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tag{font-size:12px;color:var(--accent);border:1px solid #2b6959;padding:7px 11px;border-radius:30px}
+.auth-bar{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);padding:6px 10px;border-radius:14px}
+.auth-btn{background:var(--accent);color:#092018;border:0;border-radius:10px;padding:8px 13px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.auth-btn.logout{background:#23334e;color:var(--text)}
+.user-box{display:none;align-items:center;gap:8px;font-size:12px}
+.user-box img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .hero{text-align:center;margin:0 auto 28px}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px;letter-spacing:-1px}.hero h1 span{color:var(--accent)}.hero p{color:var(--muted);margin:0;line-height:1.8}
 .card{background:linear-gradient(160deg,#152238,#101a2b);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0003}
 .drop{border:2px dashed #405675;border-radius:18px;padding:34px 16px;text-align:center;background:#0e192a;transition:.2s;cursor:pointer}.drop.over{border-color:var(--accent);background:#102a2a}.upload-icon{font-size:38px;margin-bottom:8px}.drop h2{font-size:19px;margin:4px 0 7px}.drop p{color:var(--muted);font-size:13px;margin:0 0 16px}
@@ -28,7 +34,20 @@ footer{text-align:center;color:#72839c;font-size:12px;margin-top:25px}
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">ZIP</div><div>Fikry <span style="color:var(--accent)">ZIP</span></div></div><div class="tag">مجاني • سريع • خصوصية</div></header>
+<header>
+  <div class="brand"><div class="logo">ZIP</div><div>Fikry <span style="color:var(--accent)">ZIP</span></div></div>
+  <div class="header-right">
+    <div class="auth-bar" id="auth-bar">
+      <button class="auth-btn" id="login-btn" type="button">دخول بـ Google</button>
+      <div class="user-box" id="user-box">
+        <img id="user-avatar" alt="صورة الحساب">
+        <span id="user-name"></span>
+        <button class="auth-btn logout" id="logout-btn" type="button">خروج</button>
+      </div>
+    </div>
+    <div class="tag">مجاني • سريع • خصوصية</div>
+  </div>
+</header>
 <section class="hero"><h1>اضغط ملفاتك <span>بسهولة</span></h1><p>اجمع ملفاتك في ملف ZIP واحد — مباشرة من جهازك، بدون رفعها إلى أي خادم.</p></section>
 <main class="card">
 <div class="drop" id="drop">
@@ -73,6 +92,64 @@ compressBtn.onclick=async()=>{if(!selected.length)return;if(!window.fflate){show
  finally{compressBtn.disabled=!selected.length}
 };
 render();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD9gt3CfsYUzQQbSOYGVuHYnuwll-ALReA",
+  authDomain: "filepress-90671.firebaseapp.com",
+  projectId: "filepress-90671",
+  storageBucket: "filepress-90671.firebasestorage.app",
+  messagingSenderId: "101387125891",
+  appId: "1:101387125891:web:7276ecb7eeee72e8c987b6"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const loginBtn = document.getElementById("login-btn");
+const logoutBtn = document.getElementById("logout-btn");
+const userBox = document.getElementById("user-box");
+const userName = document.getElementById("user-name");
+const userAvatar = document.getElementById("user-avatar");
+
+loginBtn.addEventListener("click", async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    showStatus("تعذر تسجيل الدخول: " + err.message, "err");
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  await signOut(auth);
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    loginBtn.style.display = "none";
+    userBox.style.display = "flex";
+    userName.textContent = user.displayName || user.email || "مستخدم";
+    if (user.photoURL) {
+      userAvatar.src = user.photoURL;
+      userAvatar.style.display = "block";
+    } else {
+      userAvatar.style.display = "none";
+    }
+  } else {
+    loginBtn.style.display = "inline-block";
+    userBox.style.display = "none";
+  }
+});
 </script>
 </body>
 </html>
