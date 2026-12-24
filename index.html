@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E📦%3C/text%3E%3C/svg%3E">
+<title>Fikry ZIP — ضغط الملفات</title>
+<meta name="description" content="أداة مجانية وسريعة لضغط الملفات بصيغة ZIP مباشرة داخل متصفحك بدون رفعها إلى أي خادم، مع تسجيل دخول عبر Google.">
+<meta property="og:title" content="FilePress — ضغط الملفات ZIP مجاناً">
+<meta property="og:description" content="اجمع ملفاتك في ملف ZIP واحد مباشرة من جهازك بخصوصية وسرعة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fekry0622-ai.github.io/fikry-zip/">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#eef4ff;--muted:#9aabc4;--accent:#6ee7b7;--blue:#7c9cff;--danger:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 85% 0%,#1b3150 0,transparent 40%),var(--bg);color:var(--text);min-height:100vh}
+.wrap{width:min(920px,calc(100% - 32px));margin:auto;padding:34px 0 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:34px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#5c8cff);display:grid;place-items:center;color:#071321;font-size:23px}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--accent);border:1px solid #2b6959;padding:7px 11px;border-radius:30px}
+.auth-bar{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);padding:6px 10px;border-radius:14px}
+.auth-btn{background:var(--accent);color:#092018;border:0;border-radius:10px;padding:8px 13px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.auth-btn.logout{background:#23334e;color:var(--text)}
+.user-box{display:none;align-items:center;gap:8px;font-size:12px}
+.user-box img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.hero{text-align:center;margin:0 auto 28px}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px;letter-spacing:-1px}.hero h1 span{color:var(--accent)}.hero p{color:var(--muted);margin:0;line-height:1.8}
+.card{background:linear-gradient(160deg,#152238,#101a2b);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0003}
+.drop{border:2px dashed #405675;border-radius:18px;padding:34px 16px;text-align:center;background:#0e192a;transition:.2s;cursor:pointer}.drop.over{border-color:var(--accent);background:#102a2a}.upload-icon{font-size:38px;margin-bottom:8px}.drop h2{font-size:19px;margin:4px 0 7px}.drop p{color:var(--muted);font-size:13px;margin:0 0 16px}
+button,.filepick{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer;transition:.18s}.primary{background:var(--accent);color:#092018}.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}.secondary{background:#23334e;color:var(--text)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+input[type=file]{display:none}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 12px}.toolbar strong{font-size:15px}.muted{color:var(--muted);font-size:12px}
+.files{display:grid;gap:9px}.empty{border:1px solid var(--line);border-radius:13px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
+.file{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);padding:11px 12px;border-radius:13px;min-width:0}.fileicon{width:38px;height:38px;flex:none;border-radius:11px;background:#253957;display:grid;place-items:center;font-size:18px}.fileinfo{min-width:0;flex:1}.filename{font-size:13px;font-weight:650;overflow-wrap:anywhere}.filesize{font-size:11px;color:var(--muted);margin-top:3px}.remove{background:transparent;color:#ff9c9c;padding:7px 10px}
+.settings{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:19px 0;padding:14px;background:#0e192a;border:1px solid var(--line);border-radius:13px}.settings label{font-size:13px;color:var(--muted)}select{background:#1c2b42;color:var(--text);border:1px solid #344967;border-radius:9px;padding:8px;font:inherit}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{flex:1;min-width:150px}.status{display:none;margin-top:15px;padding:12px;border-radius:11px;font-size:13px;line-height:1.7}.status.show{display:block}.status.ok{background:#103329;color:#9bf0ce;border:1px solid #28644f}.status.err{background:#351e27;color:#ffb3b3;border:1px solid #75404c}.status.info{background:#172b48;color:#c5d8ff;border:1px solid #35547c}
+.privacy{display:flex;gap:9px;align-items:flex-start;margin-top:18px;color:var(--muted);font-size:12px;line-height:1.7}.privacy b{color:var(--accent)}
+footer{text-align:center;color:#72839c;font-size:12px;margin-top:25px}
+@media(max-width:560px){.wrap{padding-top:22px}.card{padding:14px}.drop{padding:27px 12px}.tag{display:none}.toolbar{align-items:flex-start}.actions{flex-direction:column}.actions button{width:100%}}
+.pickers{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}input[type=text]{background:#1c2b42;color:var(--text);border:1px solid #344967;border-radius:9px;padding:8px;font:inherit;min-width:0;width:220px}
+progress{width:100%;margin-top:14px;accent-color:var(--accent)}.result{display:flex;gap:10px;margin-top:10px}.result button{flex:1}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.profile-open{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:var(--text);font:inherit;font-size:12px}
+dialog{width:min(440px,calc(100% - 24px));max-height:90vh;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:20px}dialog::backdrop{background:#000a}
+.p-head{display:flex;gap:12px;align-items:center}.p-head img{width:64px;height:64px;border-radius:50%;object-fit:cover}.p-head div{flex:1;min-width:0;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;text-align:center}.stats div{background:var(--panel2);border-radius:12px;padding:10px 4px}.stats b{display:block;color:var(--accent);font-size:15px}
+dialog h3{font-size:14px;margin:18px 0 8px}.history{list-style:none;padding:0;margin:0}.history li{border-bottom:1px solid var(--line);padding:8px 0;font-size:12px;overflow-wrap:anywhere}
+dialog .settings{margin:0 0 8px}dialog .result button{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">ZIP</div><div>Fikry <span style="color:var(--accent)">ZIP</span></div></div>
+  <div class="header-right">
+    <div class="auth-bar" id="auth-bar">
+      <button class="auth-btn" id="login-btn" type="button">دخول بـ Google</button>
+      <div class="user-box" id="user-box">
+        <button type="button" class="profile-open" id="profile-open" aria-label="فتح الملف الشخصي"><img id="user-avatar" alt="صورة الحساب"><span id="user-name"></span></button>
+        <button class="auth-btn logout" id="logout-btn" type="button">خروج</button>
+      </div>
+    </div>
+    <div class="tag">مجاني • سريع • خصوصية</div>
+  </div>
+</header>
+<section class="hero"><h1>اضغط ملفاتك <span>بسهولة</span></h1><p>اجمع ملفاتك في ملف ZIP واحد — مباشرة من جهازك، بدون رفعها إلى أي خادم.</p></section>
+<main class="card">
+<div class="drop" id="drop">
+  <div class="upload-icon">📦</div><h2>اسحب الملفات وضعها هنا</h2><p>أو اختار الملفات من جهازك — يمكنك تحديد أكثر من ملف</p>
+  <div class="pickers"><button type="button" class="primary" id="pick">اختيار الملفات</button><button type="button" class="secondary" id="pickDir">اختيار مجلد</button></div>
+  <input id="dirPicker" type="file" webkitdirectory multiple>
+  <input id="picker" type="file" multiple>
+</div>
+<div class="toolbar"><strong>الملفات المختارة <span id="count" class="muted">(0)</span></strong><button class="secondary" id="clear" disabled>مسح الكل</button></div>
+<div class="files" id="files"><div class="empty">لم تختر أي ملفات حتى الآن</div></div>
+<div class="settings"><label for="level">مستوى الضغط</label><select id="level"><option value="1">سريع (ضغط أقل)</option><option value="6" selected>متوازن — موصى به</option><option value="9">أقصى ضغط (قد يستغرق وقتًا أطول)</option></select></div>
+<div class="settings"><label for="zipName">اسم ملف ZIP</label><input type="text" id="zipName" value="fikry-files" maxlength="80"></div>
+<p class="muted">الصور والفيديو والملفات المضغوطة مسبقًا لن يصغر حجمها كثيرًا.</p>
+<div class="actions"><button class="primary" id="compress" disabled>ضغط وتحميل ZIP</button><button class="secondary" id="addMore">إضافة ملفات أخرى</button></div>
+<progress id="bar" hidden></progress>
+<div id="status" class="status" role="status"></div>
+<div class="result" id="result" hidden><button type="button" class="primary" id="download">تحميل ZIP</button><button type="button" class="secondary" id="share">مشاركة</button></div>
+<div class="privacy">🔒 <span><b>خصوصيتك مهمة:</b> تتم معالجة الملفات داخل متصفحك على جهازك. لا يتم إرسال محتويات الملفات إلى موقعنا.</span></div>
+</main>
+<footer>Fikry ZIP © 2026 — صُنع بكل بساطة</footer>
+</div>
+<dialog id="profile" aria-label="الملف الشخصي">
+  <div class="p-head"><img id="p-avatar" alt=""><div><strong id="p-name"></strong><div class="muted" id="p-email"></div><div class="muted" id="p-since"></div></div><button type="button" class="secondary" id="p-close">إغلاق</button></div>
+  <div class="stats"><div><b id="s-ops">0</b><span class="muted">عملية ضغط</span></div><div><b id="s-files">0</b><span class="muted">ملف</span></div><div><b id="s-saved">0</b><span class="muted">تم توفيره</span></div></div>
+  <h3>إعداداتك المفضلة</h3>
+  <div class="settings"><label for="p-level">مستوى الضغط</label><select id="p-level"><option value="1">سريع</option><option value="6">متوازن</option><option value="9">أقصى ضغط</option></select></div>
+  <div class="settings"><label for="p-zip">اسم ملف ZIP</label><input type="text" id="p-zip" maxlength="80"></div>
+  <h3>آخر العمليات</h3><ul class="history" id="p-history"></ul>
+  <p class="muted">الإحصائيات والسجل محفوظة على هذا الجهاز فقط.</p>
+  <div class="result"><button type="button" class="secondary" id="p-clear">مسح السجل</button><button type="button" class="primary" id="p-logout">تسجيل الخروج</button></div>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const picker=$('picker'),dirPicker=$('dirPicker'),drop=$('drop'),filesEl=$('files'),bar=$('bar'),result=$('result'),statusEl=$('status');
+let selected=[],output=null,busy=false;
+const LARGE=300*1048576;
+const fmt=n=>n<1024?n+' بايت':n<1048576?(n/1024).toFixed(1)+' كيلوبايت':(n/1048576).toFixed(2)+' ميجابايت';
+const pathOf=f=>f.webkitRelativePath||f.name;
+const total=()=>selected.reduce((s,f)=>s+f.size,0);
+function showStatus(msg,type='info'){statusEl.textContent=msg;statusEl.className='status show '+type}
+function reset(){output=null;result.hidden=true;statusEl.className='status'}
+function addFiles(list){if(busy)return;reset();for(const f of list){if(!selected.some(x=>pathOf(x)===pathOf(f)&&x.size===f.size&&x.lastModified===f.lastModified))selected.push(f)}render();
+ if(total()>LARGE)showStatus('الحجم الكلي كبير ('+fmt(total())+'). قد يتوقف المتصفح، خصوصًا على الهاتف.','info')}
+function setBusy(v){busy=v;bar.hidden=!v;['pick','pickDir','addMore','level','zipName'].forEach(id=>$(id).disabled=v);render()}
+function render(){$('count').textContent='('+selected.length+(selected.length?' • '+fmt(total()):'')+')';$('compress').disabled=$('clear').disabled=busy||!selected.length;
+ filesEl.innerHTML='';
+ if(!selected.length){filesEl.innerHTML='<div class="empty">لم تختر أي ملفات حتى الآن</div>';return}
+ selected.forEach((f,i)=>{const row=document.createElement('div');row.className='file';row.innerHTML='<div class="fileicon">📄</div><div class="fileinfo"><div class="filename"></div><div class="filesize"></div></div><button type="button" class="remove">حذف</button>';
+  row.querySelector('.filename').textContent=pathOf(f);row.querySelector('.filesize').textContent=fmt(f.size);
+  const b=row.querySelector('button');b.disabled=busy;b.setAttribute('aria-label','حذف '+f.name);b.onclick=()=>{selected.splice(i,1);reset();render()};filesEl.append(row)})}
+for(const el of [picker,dirPicker])el.addEventListener('change',()=>{addFiles(el.files);el.value=''});
+$('pick').onclick=$('addMore').onclick=()=>picker.click();
+$('pickDir').onclick=()=>dirPicker.click();
+if(!('webkitdirectory' in dirPicker))$('pickDir').hidden=true;
+drop.addEventListener('click',e=>{if(!busy&&!e.target.closest('button,input'))picker.click()});
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.add('over')));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove('over')));
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',e=>{e.preventDefault();if(drop.contains(e.target))addFiles(e.dataTransfer.files)});
+$('clear').onclick=()=>{selected=[];reset();render()};
+$('level').onchange=$('zipName').oninput=reset;
+function unique(entries,path){let name=path,n=2;const dot=path.lastIndexOf('.'),cut=dot>path.lastIndexOf('/')+1?dot:path.length;while(name in entries)name=path.slice(0,cut)+' ('+(n++)+')'+path.slice(cut);return name}
+$('compress').onclick=async()=>{if(!selected.length||busy)return;
+ if(!window.fflate){showStatus('تعذر تحميل مكتبة الضغط. تأكد من اتصال الإنترنت ثم حدّث الصفحة.','err');return}
+ reset();setBusy(true);
+ try{const entries=Object.create(null);bar.max=selected.length;
+  for(let i=0;i<selected.length;i++){showStatus('قراءة الملف '+(i+1)+' من '+selected.length+'…');bar.value=i;entries[unique(entries,pathOf(selected[i]))]=new Uint8Array(await selected[i].arrayBuffer())}
+  bar.removeAttribute('value');showStatus('جارٍ الضغط…');
+  const zipped=await new Promise((ok,fail)=>fflate.zip(entries,{level:Number($('level').value),consume:true},(err,data)=>err?fail(err):ok(data)));
+  const name=($('zipName').value.trim().replace(/[\\/:*?"<>|]/g,'-').replace(/\.zip$/i,'')||'fikry-files')+'.zip';
+  output=new File([zipped],name,{type:'application/zip'});
+  result.hidden=false;$('share').hidden=!(navigator.canShare&&navigator.canShare({files:[output]}));
+  window.onZipDone?.({name:output.name,files:selected.length,orig:total(),zip:output.size});
+  const orig=total(),saved=orig?Math.max(0,(1-output.size/orig)*100):0;
+  showStatus('ملف ZIP جاهز. الحجم الأصلي: '+fmt(orig)+'، المضغوط: '+fmt(output.size)+'، التوفير: '+saved.toFixed(1)+'%.','ok');
+ }catch(err){console.error(err);showStatus('حصل خطأ أثناء الضغط. جرّب ملفات أقل حجمًا أو عددًا.','err')}
+ finally{setBusy(false)}
+};
+$('download').onclick=()=>{if(!output)return;const url=URL.createObjectURL(output),a=document.createElement('a');a.href=url;a.download=output.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+$('share').onclick=async()=>{if(!output)return;try{await navigator.share({files:[output]})}catch(e){if(e.name!=='AbortError')showStatus('تعذرت المشاركة. استخدم زر التحميل.','err')}};
+render();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD9gt3CfsYUzQQbSOYGVuHYnuwll-ALReA",
+  authDomain: "filepress-90671.firebaseapp.com",
+  projectId: "filepress-90671",
+  storageBucket: "filepress-90671.firebasestorage.app",
+  messagingSenderId: "101387125891",
+  appId: "1:101387125891:web:7276ecb7eeee72e8c987b6"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const loginBtn = document.getElementById("login-btn");
+const logoutBtn = document.getElementById("logout-btn");
+const userBox = document.getElementById("user-box");
+const userName = document.getElementById("user-name");
+const userAvatar = document.getElementById("user-avatar");
+
+loginBtn.addEventListener("click", async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    showStatus("تعذر تسجيل الدخول: " + err.message, "err");
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  await signOut(auth);
+});
+
+const $ = (id) => document.getElementById(id);
+const dialog = $("profile");
+let current = null;
+const blank = () => ({ ops: 0, files: 0, saved: 0, history: [], level: "6", zip: "fikry-files" });
+let data = blank();
+const key = () => "fikry-profile-" + current.uid;
+const load = () => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(key())) }; } catch { return blank(); } };
+const save = () => { try { localStorage.setItem(key(), JSON.stringify(data)); } catch {} };
+const date = (d) => new Date(d).toLocaleDateString("ar-EG", { dateStyle: "medium" });
+function applyPrefs() { $("level").value = data.level; $("zipName").value = data.zip; }
+function renderProfile() {
+  $("s-ops").textContent = data.ops;
+  $("s-files").textContent = data.files;
+  $("s-saved").textContent = fmt(data.saved);
+  $("p-level").value = data.level;
+  $("p-zip").value = data.zip;
+  const list = $("p-history");
+  list.replaceChildren(...data.history.map((h) => {
+    const li = document.createElement("li");
+    li.textContent = `${h.name}: ${h.files} ملف، ${fmt(h.zip)}، ${date(h.at)}`;
+    return li;
+  }));
+  if (!data.history.length) list.innerHTML = "<li>لا توجد عمليات بعد. اضغط أول ملف لك.</li>";
+}
+window.onZipDone = (z) => {
+  if (!current) return;
+  data.ops++;
+  data.files += z.files;
+  data.saved += Math.max(0, z.orig - z.zip);
+  data.history = [{ name: z.name, files: z.files, zip: z.zip, at: Date.now() }, ...data.history].slice(0, 5);
+  save();
+};
+$("profile-open").addEventListener("click", () => { renderProfile(); dialog.showModal(); });
+$("p-close").addEventListener("click", () => dialog.close());
+$("p-level").addEventListener("change", (e) => { data.level = e.target.value; save(); applyPrefs(); reset(); });
+$("p-zip").addEventListener("input", (e) => { data.zip = e.target.value.trim() || "fikry-files"; save(); $("zipName").value = data.zip; reset(); });
+$("p-clear").addEventListener("click", () => { data = { ...blank(), level: data.level, zip: data.zip }; save(); renderProfile(); });
+$("p-logout").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, (user) => {
+  current = user;
+  data = user ? load() : blank();
+  applyPrefs();
+  if (user) {
+    $("p-name").textContent = user.displayName || "مستخدم";
+    $("p-email").textContent = user.email || "";
+    $("p-since").textContent = user.metadata.creationTime ? "عضو منذ " + date(user.metadata.creationTime) : "";
+    $("p-avatar").hidden = !user.photoURL;
+    if (user.photoURL) $("p-avatar").src = user.photoURL;
+  } else {
+    dialog.close();
+  }
+  if (user) {
+    loginBtn.style.display = "none";
+    userBox.style.display = "flex";
+    userName.textContent = user.displayName || user.email || "مستخدم";
+    if (user.photoURL) {
+      userAvatar.src = user.photoURL;
+      userAvatar.style.display = "block";
+    } else {
+      userAvatar.style.display = "none";
+    }
+  } else {
+    loginBtn.style.display = "inline-block";
+    userBox.style.display = "none";
+  }
+});
+</script>
+</body>
+</html>
+
